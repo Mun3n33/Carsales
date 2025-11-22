@@ -4,7 +4,7 @@ import pandas as pd
 import pickle
 
 # Load trained model
-model = pickle.load(open('lr_model.pkl', 'rb'))
+model = pickle.load(open('lr_model.pkl','rb'))
 
 # Streamlit UI Setup
 st.set_page_config(
@@ -17,14 +17,14 @@ with st.container():
     st.title("🚗 Used Car Price Prediction")
     st.write("Enter the details below to predict the car’s resale price.")
 
-    st.markdown("### Car Details")
+    st.markdown("Car Details")
 
     kms = st.number_input("Kilometers Driven", min_value=0, max_value=300000, step=1000)
     age = st.number_input("Age of the Car (years)", min_value=0, max_value=25, step=1)
     oprice = st.number_input("Original Price (Rs.)", min_value=500000, max_value=5000000, step=10000)
 
     fuel_type = st.selectbox("Fuel Type", ["CNG", "Diesel", "Petrol", "Other"])
-    transmission = st.radio("Transmission", ["Manual", "Automatic"], horizontal=True)
+    transmission = st.selectbox("Transmission", ["Manual", "Automatic"])
 
 # ---- Encoding ----
 if fuel_type == "Petrol":
